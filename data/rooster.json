@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:58:55",
+  "generated_at": "2026-11-30T16:35:59",
   "lessons": [
     {
       "id": "uid:1909780@arentheem",
@@ -206,9 +206,9 @@
       "end": "14:00",
       "summary": "v324_ma wi lv1a",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1910395@arentheem",
@@ -217,9 +217,9 @@
       "end": "14:45",
       "summary": "v324_ma bi lv1a",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1910327@arentheem",
@@ -424,7 +424,7 @@
       "date": "2026-12-10",
       "start": "12:30",
       "end": "13:15",
-      "summary": "v325 rek lv1a",
+      "summary": "v219 rek lv1a",
       "location": "",
       "cancelled": false,
       "changed": false,
@@ -435,7 +435,7 @@
       "date": "2026-12-10",
       "start": "13:15",
       "end": "14:00",
-      "summary": "v325 wi lv1a",
+      "summary": "v219 wi lv1a",
       "location": "",
       "cancelled": false,
       "changed": false,
@@ -446,7 +446,7 @@
       "date": "2026-12-10",
       "start": "14:00",
       "end": "14:45",
-      "summary": "v325 wi lv1d",
+      "summary": "v219 wi lv1d",
       "location": "",
       "cancelled": false,
       "changed": false,
