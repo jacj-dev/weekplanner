@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T06:32:48",
+  "generated_at": "2026-12-04T15:29:39",
   "lessons": [
     {
       "id": "uid:1909780@arentheem",
@@ -255,6 +255,28 @@
       "change_note": null
     },
     {
+      "id": "uid:1941892@arentheem",
+      "date": "2026-12-02",
+      "start": "12:00",
+      "end": "12:45",
+      "summary": "LEBE",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1943281@arentheem",
+      "date": "2026-12-02",
+      "start": "13:15",
+      "end": "14:00",
+      "summary": "LEBE",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
       "id": "uid:1910520@arentheem",
       "date": "2026-12-02",
       "start": "13:15",
@@ -264,6 +286,17 @@
       "cancelled": true,
       "changed": false,
       "change_note": "Les vervalt"
+    },
+    {
+      "id": "uid:1941901@arentheem",
+      "date": "2026-12-02",
+      "start": "14:00",
+      "end": "14:45",
+      "summary": "LEBE",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
     },
     {
       "id": "uid:1910395@arentheem",
