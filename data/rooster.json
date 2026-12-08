@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:09:35",
+  "generated_at": "2026-12-08T11:27:25",
   "lessons": [
     {
       "id": "uid:1911154@arentheem",
@@ -118,9 +118,9 @@
       "end": "14:45",
       "summary": "v324_ma bi lv1a",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1912540@arentheem",
