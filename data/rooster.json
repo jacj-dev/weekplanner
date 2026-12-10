@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:54:01",
+  "generated_at": "2026-12-10T10:56:36",
   "lessons": [
     {
       "id": "uid:1911154@arentheem",
@@ -129,9 +129,9 @@
       "end": "09:30",
       "summary": "v219 wi lpv2",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1912520@arentheem",
@@ -140,9 +140,9 @@
       "end": "10:15",
       "summary": "v219 bi lpv2",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1912233@arentheem",
@@ -151,9 +151,9 @@
       "end": "13:15",
       "summary": "v219 rek lv1a",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1912290@arentheem",
@@ -162,9 +162,9 @@
       "end": "14:00",
       "summary": "v219 wi lv1a",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1912472@arentheem",
@@ -173,9 +173,9 @@
       "end": "14:45",
       "summary": "v219 wi lv1d",
       "location": "",
-      "cancelled": false,
+      "cancelled": true,
       "changed": false,
-      "change_note": null
+      "change_note": "Les vervalt"
     },
     {
       "id": "uid:1913086@arentheem",
