@@ -881,14 +881,7 @@
     ]
   },
   "uid:1913725@arentheem": {
-    "velden": {
-      "titel": "Toets H4",
-      "toets_stof": "Toets H4 Getallen",
-      "toets_benodigd": "Toetsen op papier, kladblaadjes",
-      "toets_afspraken": "Geen rekenmachines",
-      "toets_klaar": "Woordzoekers",
-      "toets_inhalen": "OLC"
-    },
+    "velden": {},
     "links": [],
     "lestype": "toets"
   },
