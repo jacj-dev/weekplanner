@@ -8,6 +8,7 @@ const NOTITIES_PATH = "data/lesnotities.json";
 const TOKEN_KEY = "weekplanner_gh_token";
 const WRITE_PREFIX = "ms-powerpoint:ofe|u|"; // opent het bestand bewerkbaar in PowerPoint
 const WRITE_KEY = "weekplanner_write_access"; // onthoudt het vinkje in deze browser
+const GEPRINT_KEY = "weekplanner_geprint"; // afgevinkte printopdrachten (alleen in deze browser)
 
 // Invulvelden per les, in de volgorde van de lesopbouw. Wil je een veld
 // toevoegen, hernoemen of weghalen? Pas dan alleen deze lijst aan.
@@ -20,6 +21,8 @@ const WRITE_KEY = "weekplanner_write_access"; // onthoudt het vinkje in deze bro
 //            zonder tab staat het veld boven de tabbladen (voor allebei)
 const LESVELDEN = [
   { sleutel: "titel", label: "Titel", hint: "Kort: wat doe je deze les? (zichtbaar in het overzicht)", eenregelig: true },
+  // telNiet: telt niet mee in "x/y ingevuld" (een leeg printveld is geen gat in je lesplan)
+  { sleutel: "printen", label: "Print-opdrachten", hint: "Eén per regel, bv. 28× werkblad H3.2 dubbelzijdig (verschijnt bovenaan bij de dag)", telNiet: true },
 
   // Tabblad "Lesplan"
   { tab: "les", sleutel: "mededelingen", label: "Mededelingen", hint: "Bv. SO volgende week, excursie, toetsrooster…" },
@@ -53,7 +56,7 @@ function actiefTabblad(data) {
 
 // Velden die meetellen voor deze les: die boven de tabbladen + het actieve tabblad
 function veldenVoorTab(tab) {
-  return LESVELDEN.filter((v) => !v.tab || v.tab === tab);
+  return LESVELDEN.filter((v) => (!v.tab || v.tab === tab) && !v.telNiet);
 }
 
 let lesnotities = {}; // { "<les-id>": { notitie: "...", links: [...] } }
@@ -351,6 +354,90 @@ function vandaagStr() {
   return `${jaar}-${maand}-${dag}`;
 }
 
+// ---------------------------------------------------------------------
+// Printlijst per dag: alle "Print-opdrachten" van de lessen van die dag
+// ---------------------------------------------------------------------
+const printBlokken = {}; // datum -> element
+
+function leesGeprint() {
+  try {
+    return JSON.parse(localStorage.getItem(GEPRINT_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function bewaarGeprint(obj) {
+  try {
+    localStorage.setItem(GEPRINT_KEY, JSON.stringify(obj));
+  } catch {}
+}
+
+function tekenPrintlijst(datum) {
+  const blok = printBlokken[datum];
+  if (!blok) return;
+  blok.innerHTML = "";
+
+  const items = [];
+  const lessenVanDag = alleLessen
+    .filter((l) => l.date === datum && !l.cancelled)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  for (const les of lessenVanDag) {
+    const tekst = haalVeld(lesnotities[les.id], "printen") || "";
+    tekst
+      .split("\n")
+      .map((r) => r.trim())
+      .filter(Boolean)
+      .forEach((regel) => items.push({ les, regel, sleutel: `${les.id}|${regel}` }));
+  }
+
+  if (items.length === 0) {
+    blok.hidden = true;
+    return;
+  }
+  blok.hidden = false;
+
+  const geprint = leesGeprint();
+  const aantalKlaar = items.filter((it) => geprint[it.sleutel]).length;
+
+  const kop = document.createElement("div");
+  kop.className = "printlijst-kop";
+  kop.textContent = `🖨 Printen (${aantalKlaar}/${items.length})`;
+  blok.appendChild(kop);
+
+  const ul = document.createElement("ul");
+  for (const it of items) {
+    const li = document.createElement("li");
+    const label = document.createElement("label");
+    const vink = document.createElement("input");
+    vink.type = "checkbox";
+    vink.checked = !!geprint[it.sleutel];
+    vink.addEventListener("change", () => {
+      const g = leesGeprint();
+      if (vink.checked) g[it.sleutel] = datum;
+      else delete g[it.sleutel];
+      // oude afvinkjes (van vóór vandaag) opruimen
+      const vandaag = vandaagStr();
+      for (const [k, d] of Object.entries(g)) if (d < vandaag) delete g[k];
+      bewaarGeprint(g);
+      tekenPrintlijst(datum);
+    });
+    const tekst = document.createElement("span");
+    tekst.className = "printlijst-tekst";
+    tekst.textContent = it.regel;
+    const wie = document.createElement("span");
+    wie.className = "printlijst-les";
+    wie.textContent = `${it.les.start} · ${it.les.summary}`;
+    label.appendChild(vink);
+    label.appendChild(tekst);
+    label.appendChild(wie);
+    if (vink.checked) li.className = "geprint";
+    li.appendChild(label);
+    ul.appendChild(li);
+  }
+  blok.appendChild(ul);
+}
+
 function toonRooster(lessen, container) {
   container.innerHTML = "";
 
@@ -384,6 +471,13 @@ function toonRooster(lessen, container) {
       kop.appendChild(bijzLabel);
     }
     container.appendChild(kop);
+
+    // Printlijst van deze dag (wordt na opslaan opnieuw getekend)
+    const printBlok = document.createElement("div");
+    printBlok.className = "printlijst";
+    printBlokken[datum] = printBlok;
+    tekenPrintlijst(datum);
+    container.appendChild(printBlok);
 
     const lijst = document.createElement("ul");
     lijst.className = "lessen-lijst";
@@ -745,6 +839,7 @@ function bouwLesDetail(les) {
       if (kopOnderwerp) zetOnderwerp(kopOnderwerp, lesnotities[les.id]);
       const kopBadges = detail.closest(".les")?.querySelector(".les-badges");
       if (kopBadges) tekenBadges(kopBadges, lesnotities[les.id]);
+      tekenPrintlijst(les.date);
       statusTekst.textContent = "Opgeslagen ✓";
       setTimeout(() => (statusTekst.textContent = ""), 2500);
     } catch (fout) {
