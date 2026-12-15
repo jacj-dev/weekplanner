@@ -891,5 +891,18 @@
     },
     "links": [],
     "lestype": "toets"
+  },
+  "uid:1913702@arentheem": {
+    "velden": {
+      "titel": "Toets H4",
+      "toets_stof": "Toets H4 Getallen",
+      "toets_benodigd": "Toetsen uitprinten, kladpapier",
+      "toets_afspraken": "Geen rekenmachines",
+      "toets_klaar": "Eigen werkje, woordzoekers",
+      "toets_inhalen": "OLC: namen noteren",
+      "toets_na": "Toets inleveren"
+    },
+    "links": [],
+    "lestype": "toets"
   }
 }
