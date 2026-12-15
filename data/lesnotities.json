@@ -881,9 +881,20 @@
     ]
   },
   "uid:1913725@arentheem": {
-    "velden": {},
-    "links": [],
-    "lestype": "toets"
+    "velden": {
+      "titel": "Introductie Stevigheid en beweging",
+      "huiswerk_nu": "nvt",
+      "activerend": "Hoeveel botten zitten er in een volwassen lichaam?",
+      "nieuwe_stof": "Skelet of geraamte bestaat uit: hoofd, romp en ledematen"
+    },
+    "links": [
+      {
+        "id": "b383866c",
+        "type": "url",
+        "label": "Thema 4 Basisstof 1",
+        "target": "ms-powerpoint:ofe|u|https://cogonderwijs-my.sharepoint.com/:p:/g/personal/j_jacobs_arentheemcollege_nl/IQBquJhe8blaQbJsQF1SU9EvATBOsn9G8j_45yHQxZzNgmY?email=j.jacobs%40arentheemcollege.nl&e=xnAeMU"
+      }
+    ]
   },
   "uid:1913702@arentheem": {
     "velden": {
