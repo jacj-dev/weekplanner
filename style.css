@@ -374,3 +374,51 @@ footer {
 .write-vinkje[hidden] {
   display: none !important;
 }
+
+/* Labeltjes rechts in de lesbalk */
+.les-badges {
+  display: contents;
+}
+
+.les-toetsbadge {
+  background-color: #fbeee0;
+  color: #b5651d;
+  font-weight: bold;
+}
+
+/* Tabbladen Lesplan / Toets in een opengeklapte les */
+.tab-balk {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+  border-bottom: 2px solid #e6f0f2;
+}
+
+.tab-knop {
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: bold;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  background-color: transparent;
+  color: #888;
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab-knop:hover {
+  color: #2b6777;
+  background-color: #f4f8f9;
+}
+
+.tab-knop.actief {
+  color: #2b6777;
+  background-color: #e6f0f2;
+  border-bottom-color: #2b6777;
+}
+
+.tab-paneel[hidden] {
+  display: none;
+}

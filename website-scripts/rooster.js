@@ -16,18 +16,45 @@ const WRITE_KEY = "weekplanner_write_access"; // onthoudt het vinkje in deze bro
 // - label:   wat je op de site ziet
 // - hint:    grijze voorbeeldtekst in een leeg veld
 // - eenregelig: true = kort tekstvak van één regel i.p.v. een groot vak
+// - tab:     op welk tabblad het veld staat ("les" of "toets");
+//            zonder tab staat het veld boven de tabbladen (voor allebei)
 const LESVELDEN = [
   { sleutel: "titel", label: "Titel", hint: "Kort: wat doe je deze les? (zichtbaar in het overzicht)", eenregelig: true },
-  { sleutel: "mededelingen", label: "Mededelingen", hint: "Bv. SO volgende week, excursie, toetsrooster…" },
-  { sleutel: "huiswerk_nu", label: "Huiswerk voor deze les", hint: "Wat moesten ze voor vandaag doen? Hoe controleer je het?" },
-  { sleutel: "activerend", label: "Activerende taak", hint: "Startopdracht / voorkennis ophalen" },
-  { sleutel: "nieuwe_stof", label: "Nieuwe stof om uit te leggen", hint: "Kernbegrippen, paragraaf, uitleg" },
-  { sleutel: "verwerking", label: "Verwerking / zelfstandig werken", hint: "Opgaven, practicum, samenwerkopdracht" },
-  { sleutel: "terugkoppeling", label: "Terugkoppelende taak (deze les)", hint: "Exit ticket, check of het doel gehaald is" },
-  { sleutel: "huiswerk_volgende", label: "Huiswerk voor volgende keer", hint: "Opgaven + inleverdatum" },
-  { sleutel: "einde_les", label: "Einde les", hint: "Afsluiting, opruimen, vooruitblik" },
-  { sleutel: "notitie", label: "Overige notities", hint: "" },
+
+  // Tabblad "Lesplan"
+  { tab: "les", sleutel: "mededelingen", label: "Mededelingen", hint: "Bv. SO volgende week, excursie, toetsrooster…" },
+  { tab: "les", sleutel: "huiswerk_nu", label: "Huiswerk voor deze les", hint: "Wat moesten ze voor vandaag doen? Hoe controleer je het?" },
+  { tab: "les", sleutel: "activerend", label: "Activerende taak", hint: "Startopdracht / voorkennis ophalen" },
+  { tab: "les", sleutel: "nieuwe_stof", label: "Nieuwe stof om uit te leggen", hint: "Kernbegrippen, paragraaf, uitleg" },
+  { tab: "les", sleutel: "verwerking", label: "Verwerking / zelfstandig werken", hint: "Opgaven, practicum, samenwerkopdracht" },
+  { tab: "les", sleutel: "terugkoppeling", label: "Terugkoppelende taak (deze les)", hint: "Exit ticket, check of het doel gehaald is" },
+  { tab: "les", sleutel: "huiswerk_volgende", label: "Huiswerk voor volgende keer", hint: "Opgaven + inleverdatum" },
+  { tab: "les", sleutel: "einde_les", label: "Einde les", hint: "Afsluiting, opruimen, vooruitblik" },
+  { tab: "les", sleutel: "notitie", label: "Overige notities", hint: "" },
+
+  // Tabblad "Toets"
+  { tab: "toets", sleutel: "toets_stof", label: "Toets", hint: "Bv. SO H2.1 t/m 2.3 — versie A/B, aantal kopieën" },
+  { tab: "toets", sleutel: "toets_benodigd", label: "Benodigdheden", hint: "Rekenmachine, geodriehoek, pen, kladpapier…" },
+  { tab: "toets", sleutel: "toets_afspraken", label: "Afspraken & instructie vooraf", hint: "Tassen voorin, telefoons weg, tijdsduur, extra tijd" },
+  { tab: "toets", sleutel: "toets_klaar", label: "Klaar? Dan…", hint: "Stille opdracht voor wie eerder klaar is" },
+  { tab: "toets", sleutel: "toets_inhalen", label: "Afwezig / inhalen", hint: "Wie moet de toets nog inhalen, en wanneer?" },
+  { tab: "toets", sleutel: "toets_na", label: "Na afloop", hint: "Inleveren, nakijken vóór…, bespreken op…" },
 ];
+
+const TABBLADEN = [
+  { id: "les", label: "Lesplan" },
+  { id: "toets", label: "Toets" },
+];
+
+// Welk tabblad hoort bij deze les? (bewaard als "lestype" in de notities)
+function actiefTabblad(data) {
+  return data && data.lestype === "toets" ? "toets" : "les";
+}
+
+// Velden die meetellen voor deze les: die boven de tabbladen + het actieve tabblad
+function veldenVoorTab(tab) {
+  return LESVELDEN.filter((v) => !v.tab || v.tab === tab);
+}
 
 let lesnotities = {}; // { "<les-id>": { notitie: "...", links: [...] } }
 let lesnotitiesSha = null; // nodig om een bestaand bestand op GitHub te overschrijven
@@ -414,21 +441,10 @@ function bouwLesItem(les) {
     kop.appendChild(label);
   }
 
-  const notitieData = lesnotities[les.id];
-  const ingevuld = LESVELDEN.filter((v) => (haalVeld(notitieData, v.sleutel) || "").trim()).length;
-  if (ingevuld > 0) {
-    const vbadge = document.createElement("span");
-    vbadge.className = "les-linkbadge les-veldbadge";
-    vbadge.textContent = `${ingevuld}/${LESVELDEN.length} ingevuld`;
-    kop.appendChild(vbadge);
-  }
-  const linkAantal = notitieData && notitieData.links ? notitieData.links.length : 0;
-  if (linkAantal > 0) {
-    const badge = document.createElement("span");
-    badge.className = "les-linkbadge";
-    badge.textContent = linkAantal === 1 ? "1 link" : `${linkAantal} links`;
-    kop.appendChild(badge);
-  }
+  const badges = document.createElement("span");
+  badges.className = "les-badges";
+  tekenBadges(badges, lesnotities[les.id]);
+  kop.appendChild(badges);
 
   const pijl = document.createElement("span");
   pijl.className = "les-pijl";
@@ -446,6 +462,33 @@ function bouwLesItem(les) {
   return item;
 }
 
+// Labeltjes rechts in de lesbalk: "toets", "3/10 ingevuld", "2 links"
+function tekenBadges(container, notitieData) {
+  container.innerHTML = "";
+  const tab = actiefTabblad(notitieData);
+  if (tab === "toets") {
+    const tbadge = document.createElement("span");
+    tbadge.className = "les-linkbadge les-toetsbadge";
+    tbadge.textContent = "toets";
+    container.appendChild(tbadge);
+  }
+  const telVelden = veldenVoorTab(tab);
+  const ingevuld = telVelden.filter((v) => (haalVeld(notitieData, v.sleutel) || "").trim()).length;
+  if (ingevuld > 0) {
+    const vbadge = document.createElement("span");
+    vbadge.className = "les-linkbadge les-veldbadge";
+    vbadge.textContent = `${ingevuld}/${telVelden.length} ingevuld`;
+    container.appendChild(vbadge);
+  }
+  const linkAantal = notitieData && notitieData.links ? notitieData.links.length : 0;
+  if (linkAantal > 0) {
+    const badge = document.createElement("span");
+    badge.className = "les-linkbadge";
+    badge.textContent = linkAantal === 1 ? "1 link" : `${linkAantal} links`;
+    container.appendChild(badge);
+  }
+}
+
 function bouwLesDetail(les) {
   const detail = document.createElement("div");
   detail.className = "les-detail";
@@ -459,9 +502,50 @@ function bouwLesDetail(les) {
 
   const bestaand = lesnotities[les.id] || { links: [] };
 
+  // Tabbladen "Lesplan" / "Toets". Velden zonder tab (Titel) staan erboven.
+  let gekozenTab = actiefTabblad(bestaand);
+  const bovenTabs = document.createElement("div");
+  const tabBalk = document.createElement("div");
+  tabBalk.className = "tab-balk";
+  tabBalk.setAttribute("role", "tablist");
+  const panelen = {};
+  const tabKnoppen = {};
+  for (const t of TABBLADEN) {
+    const knop = document.createElement("button");
+    knop.type = "button";
+    knop.className = "tab-knop";
+    knop.textContent = t.label;
+    knop.setAttribute("role", "tab");
+    knop.addEventListener("click", () => kiesTab(t.id));
+    tabBalk.appendChild(knop);
+    tabKnoppen[t.id] = knop;
+    const paneel = document.createElement("div");
+    paneel.className = "tab-paneel";
+    paneel.setAttribute("role", "tabpanel");
+    panelen[t.id] = paneel;
+  }
+  function kiesTab(id) {
+    gekozenTab = id;
+    for (const t of TABBLADEN) {
+      const actief = t.id === id;
+      tabKnoppen[t.id].classList.toggle("actief", actief);
+      tabKnoppen[t.id].setAttribute("aria-selected", actief ? "true" : "false");
+      panelen[t.id].hidden = !actief;
+    }
+    // Tekstvakken in een net zichtbaar paneel op de juiste hoogte zetten
+    panelen[id].querySelectorAll("textarea").forEach((ta) => {
+      ta.style.height = "auto";
+      ta.style.height = ta.scrollHeight + 2 + "px";
+    });
+  }
+  detail.appendChild(bovenTabs);
+  detail.appendChild(tabBalk);
+  for (const t of TABBLADEN) detail.appendChild(panelen[t.id]);
+
   // Invulvelden (zie LESVELDEN bovenaan)
   const veldInvoer = {};
   for (const veld of LESVELDEN) {
+    const doel = veld.tab ? panelen[veld.tab] : bovenTabs;
     const veldId = `veld-${les.id}-${veld.sleutel}`.replace(/[^a-zA-Z0-9_-]/g, "_");
     const label = document.createElement("label");
     label.textContent = veld.label;
@@ -481,10 +565,11 @@ function bouwLesDetail(les) {
       invoer.addEventListener("input", pasHoogteAan);
       requestAnimationFrame(pasHoogteAan);
     }
-    detail.appendChild(label);
-    detail.appendChild(invoer);
+    doel.appendChild(label);
+    doel.appendChild(invoer);
     veldInvoer[veld.sleutel] = invoer;
   }
+  kiesTab(gekozenTab);
 
   // Links
   const linksLabel = document.createElement("label");
@@ -639,6 +724,7 @@ function bouwLesDetail(les) {
     statusTekst.textContent = "Bezig met opslaan…";
     try {
       const nieuw = { velden: {}, links: werkLinks };
+      if (gekozenTab !== "les") nieuw.lestype = gekozenTab;
       for (const veld of LESVELDEN) {
         const waarde = veldInvoer[veld.sleutel].value;
         if (waarde.trim()) nieuw.velden[veld.sleutel] = waarde;
@@ -650,13 +736,15 @@ function bouwLesDetail(les) {
       }
       lesnotities[les.id] = nieuw;
       // Ruim lege ingangen op zodat het bestand niet blijft groeien
-      if (Object.keys(nieuw.velden).length === 0 && nieuw.links.length === 0) {
+      if (Object.keys(nieuw.velden).length === 0 && nieuw.links.length === 0 && !nieuw.lestype) {
         delete lesnotities[les.id];
       }
       await slaLesnotitiesOp(les.id, `Notities bijgewerkt: ${les.summary} (${les.date})`);
       // Titel in de ingeklapte lesbalk meteen bijwerken
       const kopOnderwerp = detail.closest(".les")?.querySelector(".les-onderwerp");
       if (kopOnderwerp) zetOnderwerp(kopOnderwerp, lesnotities[les.id]);
+      const kopBadges = detail.closest(".les")?.querySelector(".les-badges");
+      if (kopBadges) tekenBadges(kopBadges, lesnotities[les.id]);
       statusTekst.textContent = "Opgeslagen ✓";
       setTimeout(() => (statusTekst.textContent = ""), 2500);
     } catch (fout) {
