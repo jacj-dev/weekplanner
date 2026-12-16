@@ -922,5 +922,16 @@
       "printen": "1 BK PO H03 Assenstelsel Versie A 2026"
     },
     "links": []
+  },
+  "uid:1914028@arentheem": {
+    "velden": {},
+    "links": [
+      {
+        "id": "0c8aa7f7",
+        "type": "url",
+        "label": "SmartRekenen les 5",
+        "target": "ms-powerpoint:ofe|u|https://cogonderwijs-my.sharepoint.com/:p:/g/personal/j_jacobs_arentheemcollege_nl/IQDcfgjvjL1FRYeVTUo1zKSjATW_t1zJY8YNc0sUnaeUA4A?email=j.jacobs%40arentheemcollege.nl&e=WNPXEf"
+      }
+    ]
   }
 }
