@@ -936,10 +936,17 @@
   },
   "uid:1913796@arentheem": {
     "velden": {
-      "titel": "Nieuwe boek",
+      "titel": "Nieuw boek",
       "mededelingen": "Vandaag draaien we wiskunde en biologie om. Eerst een uurtje biologie en bij wiskunde mogen de leerlingen aan de toets werken, die ze gisteren niet af kregen. ",
       "huiswerk_nu": "Nvt"
     },
-    "links": []
+    "links": [
+      {
+        "id": "c45f77d8",
+        "type": "url",
+        "label": "H5 Lijnen - 5.1 Lijnen herkennen",
+        "target": "ms-powerpoint:ofe|u|https://cogonderwijs-my.sharepoint.com/:p:/g/personal/j_jacobs_arentheemcollege_nl/IQC6kVdRsdarSZR-TbgEL7v9AWkqt_AQEv-RemgZky-6quI?email=j.jacobs%40arentheemcollege.nl&e=1NzXGD"
+      }
+    ]
   }
 }
