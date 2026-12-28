@@ -1,4 +1,181 @@
 {
-  "generated_at": "2026-12-27T21:10:45",
-  "lessons": []
+  "generated_at": "2026-12-28T01:48:14",
+  "lessons": [
+    {
+      "id": "uid:1926478@arentheem",
+      "date": "2027-01-04",
+      "start": "10:30",
+      "end": "11:15",
+      "summary": "v326_wi wi lv1d",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926519@arentheem",
+      "date": "2027-01-04",
+      "start": "12:30",
+      "end": "13:15",
+      "summary": "v048_zw bi lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926642@arentheem",
+      "date": "2027-01-04",
+      "start": "13:15",
+      "end": "14:00",
+      "summary": "v048_zw wi lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926687@arentheem",
+      "date": "2027-01-05",
+      "start": "08:30",
+      "end": "08:45",
+      "summary": "v044_en verg",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926306@arentheem",
+      "date": "2027-01-05",
+      "start": "08:45",
+      "end": "09:30",
+      "summary": "v044_en verg",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926222@arentheem",
+      "date": "2027-01-06",
+      "start": "08:45",
+      "end": "09:30",
+      "summary": "v216_bi bi lpv2",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926954@arentheem",
+      "date": "2027-01-06",
+      "start": "09:30",
+      "end": "10:15",
+      "summary": "v216_bi wi lpv2",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926914@arentheem",
+      "date": "2027-01-06",
+      "start": "10:30",
+      "end": "11:15",
+      "summary": "v214 wi lv1d",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926793@arentheem",
+      "date": "2027-01-06",
+      "start": "11:15",
+      "end": "12:00",
+      "summary": "v216_bi rek lv1d",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1926865@arentheem",
+      "date": "2027-01-06",
+      "start": "13:15",
+      "end": "14:00",
+      "summary": "v324_ma wi lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927010@arentheem",
+      "date": "2027-01-06",
+      "start": "14:00",
+      "end": "14:45",
+      "summary": "v324_ma bi lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927320@arentheem",
+      "date": "2027-01-07",
+      "start": "08:45",
+      "end": "09:30",
+      "summary": "v219 wi lpv2",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927316@arentheem",
+      "date": "2027-01-07",
+      "start": "09:30",
+      "end": "10:15",
+      "summary": "v219 bi lpv2",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927631@arentheem",
+      "date": "2027-01-07",
+      "start": "12:30",
+      "end": "13:15",
+      "summary": "v219 rek lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927285@arentheem",
+      "date": "2027-01-07",
+      "start": "13:15",
+      "end": "14:00",
+      "summary": "v219 wi lv1a",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    },
+    {
+      "id": "uid:1927701@arentheem",
+      "date": "2027-01-07",
+      "start": "14:00",
+      "end": "14:45",
+      "summary": "v219 wi lv1d",
+      "location": "",
+      "cancelled": false,
+      "changed": false,
+      "change_note": null
+    }
+  ]
 }
